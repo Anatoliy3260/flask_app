@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ card.title }} - Flask Cards{% endblock %}
+
+{% block content %}
+<div class="card-detail">
+    <div class="card-detail-header">
+        <h1 class="card-detail-title">{{ card.title }}</h1>
+        {% if card.subtitle %}
+        <h2 class="card-detail-subtitle">{{ card.subtitle }}</h2>
+        {% endif %}
+    </div>
+    <div class="card-detail-body">
+        <p>{{ card.text|replace('\n', '
+')|safe }}</p>
+    </div>
+    <div class="card-detail-footer">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">
+            ← Назад к списку
+        </a>
+    </div>
+</div>
+{% endblock %}

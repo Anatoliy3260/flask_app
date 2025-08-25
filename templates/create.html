@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Создать карточку - Flask Cards{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="page-header">
+        <h1 class="page-title">Создать карточку</h1>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+            ← Назад
+        </a>
+    </div>
+
+    <form method="POST" action="{{ url_for('form_create') }}" class="card-form">
+        <div class="form-group">
+            <label for="title" class="form-label">Заголовок</label>
+            <input type="text" id="title" name="title" class="form-input"
+                   placeholder="Введите заголовок карточки" required>
+        </div>
+
+        <div class="form-group">
+            <label for="subtitle" class="form-label">Подзаголовок</label>
+            <input type="text" id="subtitle" name="subtitle" class="form-input"
+                   placeholder="Введите подзаголовок (необязательно)">
+        </div>
+
+        <div class="form-group">
+            <label for="text" class="form-label">Текст карточки</label>
+            <textarea id="text" name="text" class="form-input" rows="6"
+                      placeholder="Введите текст карточки..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">✅ Создать карточку</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">❌ Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

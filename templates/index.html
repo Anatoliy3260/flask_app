@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Карточки - Flask Cards{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Мои карточки</h1>
+    <a href="{{ url_for('create') }}" class="btn btn-primary">
+        ＋ Создать карточку
+    </a>
+</div>
+
+<div class="cards-grid">
+    {% for card in cards %}
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ card.title }}</h3>
+            {% if card.subtitle %}
+            <p class="card-subtitle">{{ card.subtitle }}</p>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <p class="card-text">{{ card.text[:150] }}{% if card.text|length > 150 %}...{% endif %}</p>
+        </div>
+        <div class="card-footer">
+            <a href="{{ url_for('card', id=card.id) }}" class="btn btn-secondary">
+                📖 Подробнее
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>🎯 Пока нет карточек</p>
+        <p>Начните с создания первой карточки!</p>
+        <a href="{{ url_for('create') }}" class="btn btn-primary">
+            ＋ Создать первую карточку
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
